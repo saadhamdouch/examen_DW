@@ -356,25 +356,13 @@ flowchart TD
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Planifié
-    Planifié --> Confirmé
-    Planifié --> Annulé
-    Confirmé --> Terminé
-    Confirmé --> Annulé
+    [*] --> Planifié : Rendez-vous créé
+    Planifié --> Confirmé : Patient confirme
+    Planifié --> Annulé : Annulation
+    Confirmé --> Terminé : Rendez-vous effectué
+    Confirmé --> Annulé : Annulation
     Terminé --> [*]
     Annulé --> [*]
-    
-    note right of Planifié
-        Rendez-vous créé
-    end note
-    
-    note right of Confirmé
-        Patient a confirmé
-    end note
-    
-    note right of Terminé
-        Rendez-vous effectué
-    end note
 ```
 
 ## 9. Relations entre Dimensions et Fait
@@ -406,15 +394,15 @@ graph LR
 
 ```mermaid
 flowchart LR
-    A[Requêtes de Base] --> B[Agrégations]
-    B --> C[GROUP BY]
-    C --> D[ROLLUP]
-    C --> E[CUBE]
-    C --> F[GROUPING SETS]
-    D --> G[Analyse Hiérarchique]
-    E --> H[Analyse Multidimensionnelle]
-    F --> I[Analyse Flexible]
-    G --> J[Rapports Finaux]
+    A["Requêtes de Base"] --> B["Agrégations"]
+    B --> C["GROUP BY"]
+    C --> D["ROLLUP"]
+    C --> E["CUBE"]
+    C --> F["GROUPING SETS"]
+    D --> G["Analyse Hiérarchique"]
+    E --> H["Analyse Multidimensionnelle"]
+    F --> I["Analyse Flexible"]
+    G --> J["Rapports Finaux"]
     H --> J
     I --> J
 ```
